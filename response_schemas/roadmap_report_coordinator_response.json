@@ -1,0 +1,100 @@
+{
+  "agent_name": "Roadmap Report Coordinator",
+  "agent_id": "699ea2f955140cb9a8fc8d82",
+  "description": "Coordinates the progress analysis and report generation sub-agents; routes roadmap data to analyzer, then passes categorized results to report writer; aggregates final structured report",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "generated_date": "string",
+    "executive_summary": "string",
+    "key_metrics": {
+      "total_items": "number",
+      "on_track": "number",
+      "at_risk": "number",
+      "delayed": "number",
+      "completed": "number",
+      "health_score": "string"
+    },
+    "on_track_section": [
+      {
+        "feature_name": "string",
+        "status_note": "string",
+        "expected_completion": "string"
+      }
+    ],
+    "at_risk_section": [
+      {
+        "feature_name": "string",
+        "risk_description": "string",
+        "mitigation": "string",
+        "escalation_needed": "boolean"
+      }
+    ],
+    "delayed_section": [
+      {
+        "feature_name": "string",
+        "delay_reason": "string",
+        "impact_description": "string",
+        "recovery_plan": "string"
+      }
+    ],
+    "completed_section": [
+      {
+        "feature_name": "string",
+        "completion_note": "string"
+      }
+    ],
+    "next_steps": [
+      "string"
+    ],
+    "closing_note": "string"
+  },
+  "example_response": {
+    "report_title": "sample string",
+    "generated_date": "sample string",
+    "executive_summary": "sample string",
+    "key_metrics": {
+      "total_items": 0,
+      "on_track": 0,
+      "at_risk": 0,
+      "delayed": 0,
+      "completed": 0,
+      "health_score": "sample string"
+    },
+    "on_track_section": [
+      {
+        "feature_name": "sample string",
+        "status_note": "sample string",
+        "expected_completion": "sample string"
+      }
+    ],
+    "at_risk_section": [
+      {
+        "feature_name": "sample string",
+        "risk_description": "sample string",
+        "mitigation": "sample string",
+        "escalation_needed": false
+      }
+    ],
+    "delayed_section": [
+      {
+        "feature_name": "sample string",
+        "delay_reason": "sample string",
+        "impact_description": "sample string",
+        "recovery_plan": "sample string"
+      }
+    ],
+    "completed_section": [
+      {
+        "feature_name": "sample string",
+        "completion_note": "sample string"
+      }
+    ],
+    "next_steps": [
+      "sample string"
+    ],
+    "closing_note": "sample string"
+  }
+}

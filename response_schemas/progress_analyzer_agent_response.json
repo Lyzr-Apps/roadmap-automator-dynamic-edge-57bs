@@ -1,0 +1,139 @@
+{
+  "agent_name": "Progress Analyzer Agent",
+  "agent_id": "699ea2ce9978e27918d725c3",
+  "description": "Analyzes all roadmap items to categorize each as on-track, at-risk, or delayed; identifies timeline deviations, blockers, and priority shifts; outputs structured categorization summary",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": {
+      "total_items": "number",
+      "on_track_count": "number",
+      "at_risk_count": "number",
+      "delayed_count": "number",
+      "completed_count": "number",
+      "top_risks": ["string"]
+    },
+    "on_track_items": [
+      {
+        "feature_name": "string",
+        "priority": "string",
+        "owner": "string",
+        "target_date": "string",
+        "analysis": "string"
+      }
+    ],
+    "at_risk_items": [
+      {
+        "feature_name": "string",
+        "priority": "string",
+        "owner": "string",
+        "target_date": "string",
+        "risk_factors": ["string"],
+        "recommended_action": "string"
+      }
+    ],
+    "delayed_items": [
+      {
+        "feature_name": "string",
+        "priority": "string",
+        "owner": "string",
+        "target_date": "string",
+        "delay_reason": "string",
+        "impact": "string"
+      }
+    ],
+    "completed_items": [
+      {
+        "feature_name": "string",
+        "completion_date": "string"
+      }
+    ]
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total_items": { "type": "number" },
+              "on_track_count": { "type": "number" },
+              "at_risk_count": { "type": "number" },
+              "delayed_count": { "type": "number" },
+              "completed_count": { "type": "number" },
+              "top_risks": { "type": "array", "items": { "type": "string" } }
+            },
+            "required": ["total_items", "on_track_count", "at_risk_count", "delayed_count", "completed_count", "top_risks"],
+            "additionalProperties": false
+          },
+          "on_track_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature_name": { "type": "string" },
+                "priority": { "type": "string" },
+                "owner": { "type": "string" },
+                "target_date": { "type": "string" },
+                "analysis": { "type": "string" }
+              },
+              "required": ["feature_name", "priority", "owner", "target_date", "analysis"],
+              "additionalProperties": false
+            }
+          },
+          "at_risk_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature_name": { "type": "string" },
+                "priority": { "type": "string" },
+                "owner": { "type": "string" },
+                "target_date": { "type": "string" },
+                "risk_factors": { "type": "array", "items": { "type": "string" } },
+                "recommended_action": { "type": "string" }
+              },
+              "required": ["feature_name", "priority", "owner", "target_date", "risk_factors", "recommended_action"],
+              "additionalProperties": false
+            }
+          },
+          "delayed_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature_name": { "type": "string" },
+                "priority": { "type": "string" },
+                "owner": { "type": "string" },
+                "target_date": { "type": "string" },
+                "delay_reason": { "type": "string" },
+                "impact": { "type": "string" }
+              },
+              "required": ["feature_name", "priority", "owner", "target_date", "delay_reason", "impact"],
+              "additionalProperties": false
+            }
+          },
+          "completed_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature_name": { "type": "string" },
+                "completion_date": { "type": "string" }
+              },
+              "required": ["feature_name", "completion_date"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["summary", "on_track_items", "at_risk_items", "delayed_items", "completed_items"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

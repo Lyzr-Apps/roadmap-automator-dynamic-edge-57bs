@@ -1,0 +1,28 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_id": "699ea314a358916b07a1a95b",
+  "description": "Sends the approved progress report to specified stakeholder email addresses via Gmail after user review and approval",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_sent": "boolean",
+    "recipients": [
+      "string"
+    ],
+    "subject": "string",
+    "sent_at": "string",
+    "message_id": "string",
+    "delivery_status": "string"
+  },
+  "example_response": {
+    "email_sent": false,
+    "recipients": [
+      "sample string"
+    ],
+    "subject": "sample string",
+    "sent_at": "sample string",
+    "message_id": "sample string",
+    "delivery_status": "sample string"
+  }
+}

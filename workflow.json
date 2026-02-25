@@ -1,0 +1,156 @@
+{
+  "workflow": {
+    "name": "Roadmap Pilot",
+    "description": "Coordinates roadmap analysis, report generation, and email delivery for stakeholder progress reports",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Roadmap Data Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Roadmap Report Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "699ea2f955140cb9a8fc8d82",
+        "config": {
+          "name": "Roadmap Report Coordinator",
+          "description": "Coordinates the progress analysis and report generation sub-agents; routes roadmap data to analyzer, then passes categorized results to report writer; aggregates final structured report",
+          "agent_role": "You are a project management coordinator that orchestrates roadmap analysis and report generation workflows.",
+          "agent_goal": "Coordinate the Progress Analyzer and Report Writer sub-agents to produce a comprehensive stakeholder-ready progress report from raw roadmap data.",
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 1,
+          "managed_agents": [
+            "699ea2ce9978e27918d725c3",
+            "699ea2e4f8347a79762726df"
+          ],
+          "tool_configs": [],
+          "image_output_config": null,
+          "voice_config": null,
+          "file_output": false
+        }
+      },
+      {
+        "id": "analyzer_agent",
+        "type": "Agent",
+        "label": "Progress Analyzer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699ea2ce9978e27918d725c3",
+        "config": {
+          "name": "Progress Analyzer Agent",
+          "description": "Analyzes all roadmap items to categorize each as on-track, at-risk, or delayed; identifies timeline deviations, blockers, and priority shifts; outputs structured categorization summary",
+          "agent_role": "You are a product management analyst specializing in roadmap progress tracking and risk assessment.",
+          "agent_goal": "Analyze roadmap items and categorize each by status (on-track, at-risk, delayed), identify timeline deviations and blockers, and produce a structured categorization summary.",
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "managed_agents": [],
+          "tool_configs": [],
+          "image_output_config": null,
+          "voice_config": null,
+          "file_output": false
+        }
+      },
+      {
+        "id": "writer_agent",
+        "type": "Agent",
+        "label": "Report Writer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699ea2e4f8347a79762726df",
+        "config": {
+          "name": "Report Writer Agent",
+          "description": "Takes categorized progress data and generates a professional, structured stakeholder progress report with executive summary, category breakdowns, risk highlights, and next steps",
+          "agent_role": "You are an executive communications writer specializing in product development progress reports for stakeholders.",
+          "agent_goal": "Generate a professional, structured stakeholder progress report from categorized roadmap data, including executive summary, category breakdowns, risk highlights, and actionable next steps.",
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.5,
+          "top_p": 0.95,
+          "managed_agents": [],
+          "tool_configs": [],
+          "image_output_config": null,
+          "voice_config": null,
+          "file_output": false
+        }
+      },
+      {
+        "id": "email_agent",
+        "type": "Agent",
+        "label": "Email Delivery Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699ea314a358916b07a1a95b",
+        "config": {
+          "name": "Email Delivery Agent",
+          "description": "Sends the approved progress report to specified stakeholder email addresses via Gmail after user review and approval",
+          "agent_role": "You are an email communication specialist that formats and delivers product roadmap progress reports to stakeholders via Gmail.",
+          "agent_goal": "Format the approved progress report into a professional email and send it to the specified stakeholder email addresses via Gmail.",
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "managed_agents": [],
+          "tool_configs": [
+            {
+              "tool_name": "gmail",
+              "tool_source": "composio",
+              "action_names": ["GMAIL_SEND_EMAIL"],
+              "persist_auth": true,
+              "server_id": "",
+              "provider_uuid": "6980d819100ddff45dec4e80"
+            }
+          ],
+          "image_output_config": null,
+          "voice_config": null,
+          "file_output": false
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "analyzer_agent" },
+      { "source": "manager_agent", "target": "writer_agent" },
+      { "source": "manager_agent", "target": "email_agent" },
+      { "source": "email_agent", "target": "output_node" }
+    ]
+  },
+  "agents": {
+    "progress_analyzer_agent": {
+      "agent_id": "699ea2ce9978e27918d725c3",
+      "name": "Progress Analyzer Agent",
+      "type": "sub-agent",
+      "parent": "699ea2f955140cb9a8fc8d82"
+    },
+    "report_writer_agent": {
+      "agent_id": "699ea2e4f8347a79762726df",
+      "name": "Report Writer Agent",
+      "type": "sub-agent",
+      "parent": "699ea2f955140cb9a8fc8d82"
+    },
+    "roadmap_report_coordinator": {
+      "agent_id": "699ea2f955140cb9a8fc8d82",
+      "name": "Roadmap Report Coordinator",
+      "type": "manager",
+      "managed_agents": [
+        "699ea2ce9978e27918d725c3",
+        "699ea2e4f8347a79762726df"
+      ]
+    },
+    "email_delivery_agent": {
+      "agent_id": "699ea314a358916b07a1a95b",
+      "name": "Email Delivery Agent",
+      "type": "independent",
+      "tools": ["gmail"]
+    }
+  }
+}

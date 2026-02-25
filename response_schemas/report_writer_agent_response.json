@@ -1,0 +1,137 @@
+{
+  "agent_name": "Report Writer Agent",
+  "agent_id": "699ea2e4f8347a79762726df",
+  "description": "Takes categorized progress data and generates a professional, structured stakeholder progress report with executive summary, category breakdowns, risk highlights, and next steps",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "generated_date": "string",
+    "executive_summary": "string",
+    "key_metrics": {
+      "total_items": "number",
+      "on_track": "number",
+      "at_risk": "number",
+      "delayed": "number",
+      "completed": "number",
+      "health_score": "string"
+    },
+    "on_track_section": [
+      {
+        "feature_name": "string",
+        "status_note": "string",
+        "expected_completion": "string"
+      }
+    ],
+    "at_risk_section": [
+      {
+        "feature_name": "string",
+        "risk_description": "string",
+        "mitigation": "string",
+        "escalation_needed": "boolean"
+      }
+    ],
+    "delayed_section": [
+      {
+        "feature_name": "string",
+        "delay_reason": "string",
+        "impact_description": "string",
+        "recovery_plan": "string"
+      }
+    ],
+    "completed_section": [
+      {
+        "feature_name": "string",
+        "completion_note": "string"
+      }
+    ],
+    "next_steps": ["string"],
+    "closing_note": "string"
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "report_title": { "type": "string" },
+          "generated_date": { "type": "string" },
+          "executive_summary": { "type": "string" },
+          "key_metrics": {
+            "type": "object",
+            "properties": {
+              "total_items": { "type": "number" },
+              "on_track": { "type": "number" },
+              "at_risk": { "type": "number" },
+              "delayed": { "type": "number" },
+              "completed": { "type": "number" },
+              "health_score": { "type": "string" }
+            },
+            "required": ["total_items", "on_track", "at_risk", "delayed", "completed", "health_score"],
+            "additionalProperties": false
+          },
+          "on_track_section": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature_name": { "type": "string" },
+                "status_note": { "type": "string" },
+                "expected_completion": { "type": "string" }
+              },
+              "required": ["feature_name", "status_note", "expected_completion"],
+              "additionalProperties": false
+            }
+          },
+          "at_risk_section": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature_name": { "type": "string" },
+                "risk_description": { "type": "string" },
+                "mitigation": { "type": "string" },
+                "escalation_needed": { "type": "boolean" }
+              },
+              "required": ["feature_name", "risk_description", "mitigation", "escalation_needed"],
+              "additionalProperties": false
+            }
+          },
+          "delayed_section": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature_name": { "type": "string" },
+                "delay_reason": { "type": "string" },
+                "impact_description": { "type": "string" },
+                "recovery_plan": { "type": "string" }
+              },
+              "required": ["feature_name", "delay_reason", "impact_description", "recovery_plan"],
+              "additionalProperties": false
+            }
+          },
+          "completed_section": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature_name": { "type": "string" },
+                "completion_note": { "type": "string" }
+              },
+              "required": ["feature_name", "completion_note"],
+              "additionalProperties": false
+            }
+          },
+          "next_steps": { "type": "array", "items": { "type": "string" } },
+          "closing_note": { "type": "string" }
+        },
+        "required": ["report_title", "generated_date", "executive_summary", "key_metrics", "on_track_section", "at_risk_section", "delayed_section", "completed_section", "next_steps", "closing_note"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
